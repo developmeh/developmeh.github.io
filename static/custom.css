@@ -158,3 +158,17 @@
   color: rgba(150, 156, 134, 0.5);
   margin: 2rem 0;
 }
+
+/* Mermaid diagrams: keep them readable. Scroll sideways instead of shrinking. */
+.mermaid {
+  overflow-x: auto;
+}
+
+.mermaid svg {
+  height: auto;
+}
+
+/* Sequence diagrams are wide: keep them legible and scroll instead of shrinking. */
+.mermaid svg[aria-roledescription="sequence"] {
+  min-width: 740px;
+}
