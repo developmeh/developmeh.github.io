@@ -6,7 +6,7 @@ draft = false
 
 path = "/"
 date = 2025-06-06
-updated = 2026-08-11
+updated = 2026-12-24
 [extra]
 # NOTE: was `description`, which no template reads - the homepage was silently
 # falling back to the site-wide description. The key templates look for is `desc`.
@@ -48,6 +48,8 @@ This is a safe space for all ideas; the point is to have fun with it. And every 
   <h2>Recent writing</h2>
 
 <ul class="post-list">
+  <li><a href="/i-made-a-thing/codeql-for-crystal">CodeQL for Crystal</a></li>
+  <li><a href="/soft-wares/human-attention-agentic-sdlc">Where Human Attention Goes in an Agentic SDLC</a></li>
   <li><a href="/tech-dives/judgement-capable-circuits">Judgement-Capable Circuits: What You Write Loops Out Of</a></li>
   <li><a href="/tech-dives/orchestrating-agents-on-bedrock">Orchestrating Agents on Amazon Bedrock: When You Cannot Push, Make Completion the Wake</a></li>
   <li><a href="/tech-dives/techniques-that-keep-paying-off">Five Techniques That Keep Paying Off When You Build for LLMs</a></li>
@@ -56,13 +58,13 @@ This is a safe space for all ideas; the point is to have fun with it. And every 
   <li><a href="/i-made-a-thing/kwike-llm-first-agentic-workflow-composition">kwike: LLM-First Agentic Workflow Composition</a></li>
   <li><a href="/devex/automatic-programming-iteration-4">Automatic Programming: Iteration 4</a></li>
   <li><a href="/tech-dives/bats-testing-bash-like-you-mean-it">BATS - Testing Bash Like You Mean It</a></li>
-  <li><a href="/i-made-a-thing/keep-your-eyes-on-the-ide-and-your-robots-on-the-tickets">Keep Your Eyes on the IDE, and Your Robots on the Tickets</a></li>
-  <li><a href="/soft-wares/agentic-patterns-elements-of-reusable-context-oriented-determinism">Agentic Patterns: Elements of Reusable Context-Oriented Determinism</a></li>
 </ul>
 
 <details class="archive">
 <summary>More articles</summary>
 
+- [Keep Your Eyes on the IDE, and Your Robots on the Tickets](/i-made-a-thing/keep-your-eyes-on-the-ide-and-your-robots-on-the-tickets)
+- [Agentic Patterns: Elements of Reusable Context-Oriented Determinism](/soft-wares/agentic-patterns-elements-of-reusable-context-oriented-determinism)
 - [Beamlet](/projects/beamlet)
 - [Wavelet](/projects/wavelet)
 - [Just Forget About Owning Code](/soft-wares/just-forget-about-owning-code)

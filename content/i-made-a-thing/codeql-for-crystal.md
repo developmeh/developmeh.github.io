@@ -8,11 +8,11 @@ updated = 2026-12-24
 [extra]
 desc = "CodeQL doesn't know Crystal, so my agents built it an extractor on the compiler's own parser instead of tree-sitter. What it finds says as much about the bugs I assumed I was hunting as it does about the queries."
 keywords = "CodeQL, Crystal, crystal-lang, static analysis, extractor, compiler parser, tree-sitter, macros, taint, ground truth, security queries, correctness, Rattle, agents, burl"
+discussion_number = 68
+discussion_url = "https://github.com/orgs/developmeh/discussions/68"
 
 [taxonomies]
 topics = ["Crystal", "Security", "Agentic AI", "Testing"]
-discussion_number = 68
-discussion_url = "https://github.com/orgs/developmeh/discussions/68"
 +++
 
 # CodeQL for Crystal
