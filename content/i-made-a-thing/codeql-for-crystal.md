@@ -1,5 +1,5 @@
 +++
-title = "CodeQL for crystal-lang"
+title = "CodeQL for Crystal"
 template = "page.html"
 weight = 0
 draft = true
@@ -13,7 +13,7 @@ keywords = "CodeQL, Crystal, crystal-lang, static analysis, security queries, ex
 topics = ["Crystal", "Security", "Agentic AI", "Testing"]
 +++
 
-# CodeQL for crystal-lang
+# CodeQL for Crystal
 
 I have been on a correctness kick for most of this year. burl mostly builds itself now, agents write the code, and I gate at the release with tests, overnight mutation runs and a picture oracle instead of reading each merge. That tells me whether the thing does what it says, and nothing about whether somebody can make it do something else, a question that got a lot more interesting once people started opening notebooks other people sent them.
 
