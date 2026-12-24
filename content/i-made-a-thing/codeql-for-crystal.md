@@ -11,6 +11,8 @@ keywords = "CodeQL, Crystal, crystal-lang, static analysis, extractor, compiler 
 
 [taxonomies]
 topics = ["Crystal", "Security", "Agentic AI", "Testing"]
+discussion_number = 68
+discussion_url = "https://github.com/orgs/developmeh/discussions/68"
 +++
 
 # CodeQL for Crystal
