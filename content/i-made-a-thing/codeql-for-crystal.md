@@ -2,7 +2,7 @@
 title = "CodeQL for Crystal"
 template = "page.html"
 weight = 0
-draft = true
+draft = false
 date = 2026-12-24
 updated = 2026-12-24
 [extra]
