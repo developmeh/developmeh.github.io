@@ -50,6 +50,37 @@ jobs:
             git commit -m "chore: update discussion metadata and data [skip ci]"
             git push
           fi
+      # The Recipe language pages are written from burl/recipe-language.burl
+      # by burl itself, at a fixed release. The hash pins the exact bytes, so
+      # a new release is a change to the two lines below. The download is
+      # cached under that hash, so sr.ht is asked only when the cache is cold.
+      - name: Pin burl
+        run: |
+          echo "BURL_VERSION=1.86.3" >> "$GITHUB_ENV"
+          echo "BURL_SHA256=87e33cd3ee374a1fde464f51c9373f508d4c73092f28f4e822ee8e517347cc03" >> "$GITHUB_ENV"
+      - name: Cache the burl release
+        uses: actions/cache@v4
+        with:
+          path: ~/burl-release
+          key: burl-release-${{ env.BURL_SHA256 }}
+      - name: Fetch burl
+        run: |
+          name="burl-$BURL_VERSION-linux-x86_64"
+          file="$HOME/burl-release/$name.tar.gz"
+          mkdir -p "$HOME/burl-release"
+          if [ ! -f "$file" ]; then
+            curl -fsSL --retry 3 -o "$file" \
+              "https://git.sr.ht/~ninjapanzer/burl/refs/download/v$BURL_VERSION/$name.tar.gz"
+          fi
+          echo "$BURL_SHA256  $file" | sha256sum -c -
+          tar -xzf "$file" -C "$RUNNER_TEMP"
+          echo "BURL_BIN=$RUNNER_TEMP/$name/bin" >> "$GITHUB_ENV"
+      - name: Write the Recipe language pages
+        # Stops the deploy when the fork cannot be read, a link leads nowhere
+        # or a recipe example does not pass burl's lint.
+        run: |
+          nix develop ./deploy --command python3 .scripts/recipe_language.py \
+            burl/recipe-language.burl content/projects/burl/recipe-language --burl "$BURL_BIN"
       - name: Build release
         run: nix develop ./deploy --command zola build --output-dir ./_site
       - name: Verify discoverability layer

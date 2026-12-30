@@ -1,0 +1,30 @@
+%YAML 1.2
+---
+# burl recipes, for ```recipe blocks. The steps are sentences, so only their
+# fixed parts are colored.
+name: burl recipe
+file_extensions: [recipe]
+scope: source.recipe
+contexts:
+  main:
+    - match: '^\s*(Recipe|Verb|Doc)(:)'
+      captures:
+        1: keyword.control.recipe
+        2: punctuation.separator.recipe
+    - match: '\[\[[^\]]*\]\]'
+      scope: constant.other.link.recipe
+    - match: '"'
+      push:
+        - meta_scope: string.quoted.double.recipe
+        - match: '\\.'
+          scope: constant.character.escape.recipe
+        - match: '"|$'
+          pop: true
+    - match: '\{[^}]*\}'
+      scope: variable.parameter.recipe
+    - match: '^\s*[a-z_]+(:)'
+      scope: variable.parameter.recipe
+    - match: '^\s*[A-Z][a-z]+\b'
+      scope: support.function.recipe
+    - match: '\b[0-9]+\b'
+      scope: constant.numeric.recipe

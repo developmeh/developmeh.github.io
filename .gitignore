@@ -5,3 +5,8 @@ _site/
 .kwike/events.jsonl
 .kwike/acks.jsonl
 .kwike/daemon.pid
+
+# written from burl/recipe-language.burl by the deploy job
+content/projects/burl/recipe-language/
+tests/fixtures/*.burl-wal
+tests/fixtures/*.burl-shm

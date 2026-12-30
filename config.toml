@@ -67,6 +67,9 @@ extra_syntaxes_and_themes = ["syntaxes", "syntaxes/glowfish_contrast"]
 highlight_theme = "ruby"
 
 [extra]
+# Pages of /projects/burl/recipe-language/, by title, whose recipe examples the
+# deploy job does not lint: they show what is not built yet.
+recipe_language_unlinted = ["What is coming"]
 # Put all your custom variables here
 force_link = false
 favicon = "favicon.ico"
