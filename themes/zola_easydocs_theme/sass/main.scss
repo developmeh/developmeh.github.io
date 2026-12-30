@@ -396,6 +396,13 @@ nav label {
   }
 }
 
+// A section that belongs to a page, nested under it.
+.subnav,
+.subnav ul {
+  padding: 0;
+  margin: 2px 0 0;
+}
+
 // Child combinator matters: the page TOC now nests inside the active <li>,
 // and its links must not inherit the active-page treatment.
 .active > a,

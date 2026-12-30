@@ -8,5 +8,6 @@ _site/
 
 # written from burl/recipe-language.burl by the deploy job
 content/projects/burl/recipe-language/
+data/nav/burl.json
 tests/fixtures/*.burl-wal
 tests/fixtures/*.burl-shm

@@ -376,6 +376,14 @@ def build(fork, out, burl, work, unlinted):
     out.mkdir(parents=True)
     for name, text in files.items():
         (out / name).write_text(text)
+
+    # The sidebar lists these pages under the page this section belongs to
+    # (themes/zola_easydocs_theme/templates/index.html).
+    root_dir = Path(*parts[: parts.index("content")])
+    nav = root_dir / "data" / "nav" / (base.split("/")[-2] + ".json")
+    nav.parent.mkdir(parents=True, exist_ok=True)
+    entries = [{"title": n["title"], "path": "/%s/%s/" % (base, names[n["stable_id"]])} for n in rest]
+    nav.write_text(json.dumps({"title": root["title"], "path": "/%s/" % base, "pages": entries}, ensure_ascii=False, indent=1) + "\n")
     print("recipe-language: %d pages, %d examples passed the lint" % (len(files), checked))
 
 

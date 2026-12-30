@@ -214,6 +214,25 @@
 
                                 {% endif -%}
                             {% endif -%}
+
+                            {# A section that belongs to this page, such as a spec under
+                               its project: data/nav/<page slug>.json, written with the
+                               section's pages. Its pages show while one of them is open. #}
+                            {% set sub = load_data(path="data/nav/" ~ navpage.slug ~ ".json", required=false) -%}
+                            {% if sub -%}
+                                <ul class="subnav">
+                                    <li {% if current_path == sub.path %}class="active"{% endif %}>
+                                        <a href="{{ config.base_url | safe }}{{ sub.path | safe }}{{ _ugly_url }}">{{ sub.title }}</a>
+                                        {% if current_path is starting_with(sub.path) -%}
+                                            <ul>
+                                                {% for item in sub.pages -%}
+                                                    <li {% if current_path == item.path %}class="active"{% endif %}><a href="{{ config.base_url | safe }}{{ item.path | safe }}{{ _ugly_url }}">{{ item.title }}</a></li>
+                                                {% endfor -%}
+                                            </ul>
+                                        {% endif -%}
+                                    </li>
+                                </ul>
+                            {% endif -%}
                             </li>
                         {% endfor -%}
                     </ul>
