@@ -24,3 +24,4 @@ Copies of a notebook merge back together line by line, without conflicts, becaus
 
 - [Source code and install instructions](https://git.sr.ht/~ninjapanzer/burl)
 - [User guide](https://git.sr.ht/~ninjapanzer/burl/tree/master/item/docs/guide/README.md)
+- [Recipe language](/projects/burl/recipe-language/)
