@@ -56,8 +56,8 @@ jobs:
       # cached under that hash, so sr.ht is asked only when the cache is cold.
       - name: Pin burl
         run: |
-          echo "BURL_VERSION=1.86.3" >> "$GITHUB_ENV"
-          echo "BURL_SHA256=87e33cd3ee374a1fde464f51c9373f508d4c73092f28f4e822ee8e517347cc03" >> "$GITHUB_ENV"
+          echo "BURL_VERSION=1.87.0" >> "$GITHUB_ENV"
+          echo "BURL_SHA256=e0201405bc73788a8532cc438284e5934236939a9e00560858ea747c44a5cef6" >> "$GITHUB_ENV"
       - name: Cache the burl release
         uses: actions/cache@v4
         with:
